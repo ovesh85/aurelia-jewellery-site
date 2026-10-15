@@ -1,0 +1,219 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Aurelia Fine Jewels · Heirlooms handcrafted since 1962</title>
+<meta name="description" content="Step inside the House of Aurelia. Hallmarked 22K gold, uncut polki and kundan bridal jewellery, handcrafted by our karigars since 1962.">
+<meta name="theme-color" content="#14070A">
+<meta property="og:title" content="Aurelia Fine Jewels">
+<meta property="og:description" content="Step inside the House of Aurelia and watch an heirloom take shape as you scroll.">
+<meta property="og:image" content="assets/img/og-image.jpg">
+<link rel="icon" href="assets/img/favicon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="preload" as="image" href="assets/seq/hero/d/001.webp" media="(min-width:860px)">
+<link rel="preload" as="image" href="assets/seq/hero/m/001.webp" media="(max-width:859px)">
+<link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body>
+
+<!-- ============ PRELOADER ============ -->
+<div class="loader" id="loader" aria-hidden="true">
+  <div class="loader__ring">
+    <svg viewBox="0 0 200 200"><circle class="trk" cx="100" cy="100" r="86"/><circle class="arc" id="loaderArc" cx="100" cy="100" r="86" pathLength="100"/>
+      <path class="gem" d="M100 6 l8 8 -8 10 -8 -10z"/></svg>
+    <div class="loader__count"><span id="loaderCount">0</span></div>
+  </div>
+  <div class="loader__word"><span>A</span><span>U</span><span>R</span><span>E</span><span>L</span><span>I</span><span>A</span></div>
+  <p class="loader__sub">Fine Jewels · Est. 1962</p>
+</div>
+
+<div class="grain" aria-hidden="true"></div>
+<div class="cursor" aria-hidden="true"><span></span></div>
+
+<!-- ============ HEADER ============ -->
+<header class="hdr is-dark" id="hdr">
+  <a href="#hero" class="logo" aria-label="Aurelia home">
+    <svg viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="18" fill="none" stroke="currentColor" stroke-width="1.2"/><path d="M20 7 L28 31 H24.5 L22.6 25.4 H17.4 L15.5 31 H12 Z M18.4 22.4 H21.6 L20 17.4 Z" fill="currentColor"/></svg>
+    <span>AURELIA</span>
+  </a>
+  <nav class="nav" aria-label="Primary">
+    <a href="#craft">The Craft</a><a href="#kada">Signature</a><a href="#bridal">Bridal</a><a href="#collection">Collection</a><a href="#visit">Visit</a>
+  </nav>
+  <div class="hdr__r">
+    <button class="icon-btn" id="wishBtn" aria-label="Wishlist"><svg viewBox="0 0 24 24"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"/></svg><i id="wishCount">0</i></button>
+    <button class="icon-btn" id="bagBtn" aria-label="Shopping bag"><svg viewBox="0 0 24 24"><path d="M5 8h14l-1 12H6z"/><path d="M9 8V6a3 3 0 0 1 6 0v2"/></svg><i id="bagCount">0</i></button>
+    <a href="#visit" class="btn btn--gold magnetic hdr__cta">Book a viewing</a>
+    <button class="burger" id="burger" aria-label="Menu"><span></span><span></span></button>
+  </div>
+</header>
+<div class="mnav" id="mnav">
+  <a href="#craft">The Craft</a><a href="#kada">Signature</a><a href="#bridal">Bridal</a><a href="#collection">Collection</a><a href="#visit">Visit</a>
+</div>
+
+<main>
+<!-- ============ HERO: shop exterior → inside (image sequence) ============ -->
+<section class="hero film" id="hero" data-vh="260">
+  <div class="sticky">
+    <canvas data-seq="assets/seq/hero/" data-count="155" data-eager></canvas>
+    <div class="shade shade--hero"></div>
+    <div class="hero__copy" id="heroCopy">
+      <p class="eyebrow">The House of Aurelia · Jaipur</p>
+      <h1 data-split>Heirlooms, <em class="serif">handcrafted</em><br>since 1962</h1>
+      <p class="hero__sub">Hallmarked 22K gold, uncut polki and kundan, shaped by hand for the moments that become family stories.</p>
+      <div class="hero__row">
+        <a href="#collection" class="btn btn--gold magnetic">Explore the collection</a>
+        <a href="#visit" class="btn btn--ghost">Book a private viewing</a>
+      </div>
+    </div>
+    <div class="hero__mid" id="heroMid"><span class="eyebrow">Welcome</span><h2>Step <em class="serif">inside</em></h2></div>
+    <div class="hero__end" id="heroEnd">
+      <span class="eyebrow">Chapter I</span>
+      <h2>The <em class="serif">Bridal</em> Edit</h2>
+      <p>Scroll to watch an heirloom take shape</p>
+    </div>
+    <div class="scroll-hint" id="scrollHint"><span>Scroll to enter</span><i></i></div>
+    <div class="hero__meter"><b id="heroMeter"></b></div>
+  </div>
+</section>
+
+<div class="marquee" aria-hidden="true">
+  <div class="marquee__track">
+    <span>22K · 916 Hallmarked</span><i>✦</i><span>Uncut Polki</span><i>✦</i><span>Kundan &amp; Meenakari</span><i>✦</i><span>Handcrafted in Jaipur</span><i>✦</i><span>Lifetime Exchange</span><i>✦</i>
+    <span>22K · 916 Hallmarked</span><i>✦</i><span>Uncut Polki</span><i>✦</i><span>Kundan &amp; Meenakari</span><i>✦</i><span>Handcrafted in Jaipur</span><i>✦</i><span>Lifetime Exchange</span><i>✦</i>
+  </div>
+</div>
+
+<!-- ============ THE CRAFT: 5 chapters (image sequence) ============ -->
+<section class="craft film" id="craft" data-vh="560">
+  <div class="sticky">
+    <canvas data-seq="assets/seq/craft/" data-count="356" data-shift="0.09"></canvas>
+    <canvas class="dust" id="dust" aria-hidden="true"></canvas>
+    <div class="shade shade--craft"></div>
+    <div class="craft__head">
+      <span class="eyebrow">The Making of an Heirloom</span>
+      <div class="roll"><div class="roll__win"><div class="roll__col" id="crRoll"></div></div><span>/ 05</span></div>
+    </div>
+    <article class="ccard" id="crCard">
+      <p class="ccard__num" id="crNum">CHAPTER 01</p>
+      <h2 class="ccard__title" id="crTitle"></h2>
+      <p class="ccard__text" id="crText"></p>
+      <div class="chips" id="crChips"></div>
+    </article>
+    <div class="gauge" id="crGauge"><span class="gauge__l" id="crGaugeL">Melting point</span><b id="crGaugeV">0</b><span class="gauge__u" id="crGaugeU">°C</span></div>
+    <nav class="rail" id="crRail" aria-label="Chapters"></nav>
+    <div class="progress"><b id="crProgress"></b></div>
+  </div>
+</section>
+
+<!-- ============ SIGNATURE KADA 360 ============ -->
+<section class="kada" id="kada">
+  <div class="sticky kada__sticky">
+    <div class="kada__bgword" aria-hidden="true">HERITAGE</div>
+    <div class="kada__copy">
+      <span class="eyebrow eyebrow--dark">Signature piece · 360°</span>
+      <h2 data-split>The <em class="serif">Rani</em> Kada</h2>
+      <p>Hand-engraved jaal work in 22K gold, set with cabochon rubies and emeralds. Drag it, spin it, see every petal.</p>
+      <div class="sizes" id="sizes" role="group" aria-label="Bangle size">
+        <button data-s="2.4" data-p="184500" data-w="38.6">2.4</button>
+        <button data-s="2.6" data-p="196800" data-w="41.2" class="on">2.6</button>
+        <button data-s="2.8" data-p="209400" data-w="43.9">2.8</button>
+      </div>
+      <div class="kada__price"><span>₹</span><b id="kadaPrice">1,96,800</b><small><i id="kadaW">41.2</i> g · 22K</small></div>
+      <button class="btn btn--dark magnetic" id="kadaAdd" data-img="assets/img/kada-top.webp">Add to bag</button>
+    </div>
+    <div class="plate" id="plate">
+      <svg class="ring-text" viewBox="0 0 400 400" aria-hidden="true"><defs><path id="circ" d="M200,200 m-182,0 a182,182 0 1,1 364,0 a182,182 0 1,1 -364,0"/></defs>
+        <g id="ringG"><text><textPath href="#circ">AURELIA ✦ HANDCRAFTED 22K ✦ RANI KADA ✦ JAIPUR ✦ SINCE 1962 ✦ AURELIA ✦ HANDCRAFTED 22K ✦ RANI KADA ✦</textPath></text></g></svg>
+      <div class="rot" id="rot">
+        <img src="assets/img/kada-top.webp" alt="Rani Kada, 22K gold bangle, top view" id="kadaImg" draggable="false">
+      </div>
+      <span class="lbl" style="left:4%;top:16%"><b>Hand-engraved jaal</b></span>
+      <span class="lbl lbl--r" style="right:0;top:46%"><b>Cabochon rubies</b></span>
+      <span class="lbl" style="left:8%;bottom:12%"><b>Emerald accents</b></span>
+      <div class="deg"><b id="deg">0</b>°</div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ BRIDAL ============ -->
+<section class="bridal" id="bridal">
+  <div class="bridal__grid">
+    <figure class="bridal__fig" id="bridalFig">
+      <img src="assets/img/bride.jpg" alt="A bride wearing the Aurelia kundan bridal set" loading="lazy" id="bridalImg">
+      <figcaption>The Aurelia Kundan Bridal Set</figcaption>
+    </figure>
+    <div class="bridal__copy">
+      <span class="eyebrow">The Bridal House</span>
+      <h2 data-split>Dressed in <em class="serif">generations</em></h2>
+      <p>Every Aurelia bride is fitted in a private salon. Pieces are balanced for weight, sized to the neckline and finished by the same karigar who began them.</p>
+      <ol class="pieces">
+        <li data-reveal><span>01</span>Rani Haar<em>Five strands, emerald drops</em></li>
+        <li data-reveal><span>02</span>Polki Choker<em>Uncut diamonds, kundan foil</em></li>
+        <li data-reveal><span>03</span>Temple Jhumkas<em>Pearl-fringed bells</em></li>
+        <li data-reveal><span>04</span>Maang Tikka<em>Matched to the choker</em></li>
+        <li data-reveal><span>05</span>Nath<em>Pearl chain to the ear</em></li>
+      </ol>
+      <a href="#visit" class="btn btn--gold magnetic">Book a bridal consultation</a>
+    </div>
+  </div>
+</section>
+
+<!-- ============ COLLECTION ============ -->
+<section class="collection" id="collection">
+  <div class="sec-head">
+    <div><span class="eyebrow eyebrow--dark">The Collection</span><h2 data-split>Chosen for <em class="serif">you</em></h2></div>
+    <div class="filters" id="filters" role="group" aria-label="Filter">
+      <button data-f="all" class="on">All</button><button data-f="bridal">Bridal</button><button data-f="festive">Festive</button>
+    </div>
+  </div>
+  <div class="cards" id="cards"></div>
+</section>
+
+<!-- ============ LEGACY STATS ============ -->
+<section class="stats">
+  <div class="stats__grid">
+    <div class="stat"><b data-count="1962">0</b><span>Year our first workshop opened</span></div>
+    <div class="stat"><b data-count="62" data-sup="k+">0</b><span>Brides adorned</span></div>
+    <div class="stat"><b data-count="140">0</b><span>Master karigars</span></div>
+    <div class="stat"><b data-count="100" data-sup="%">0</b><span>BIS hallmarked gold</span></div>
+  </div>
+</section>
+
+<!-- ============ VISIT ============ -->
+<section class="visit" id="visit">
+  <div class="visit__bg"><img src="assets/img/storefront.jpg" alt="" loading="lazy" id="visitImg"></div>
+  <div class="visit__card" data-reveal>
+    <span class="eyebrow">Visit the House</span>
+    <h2>A private viewing, <em class="serif">by appointment</em></h2>
+    <p>Tea, a quiet salon and the full archive brought to your table. Our flagship showroom is open daily, 11 am to 8 pm.</p>
+    <form class="visit__form" id="visitForm">
+      <input type="text" placeholder="Your name" aria-label="Your name" required>
+      <input type="tel" placeholder="Phone" aria-label="Phone" required>
+      <input type="date" aria-label="Preferred date" required>
+      <button class="btn btn--gold magnetic" type="submit">Request a viewing</button>
+    </form>
+  </div>
+</section>
+</main>
+
+<footer class="ftr">
+  <div class="ftr__top">
+    <div><h4>The House</h4><a href="#craft">Our craft</a><a href="#bridal">Bridal salon</a><a href="#visit">Showrooms</a></div>
+    <div><h4>Care</h4><a href="#">Lifetime exchange</a><a href="#">Insured shipping</a><a href="#">Jewellery care</a></div>
+    <div><h4>Follow</h4><a href="#">Instagram</a><a href="#">Pinterest</a><a href="#">YouTube</a></div>
+    <div class="ftr__news"><h4>The Aurelia Letter</h4><p>New collections and bridal trunk shows, a few times a year.</p><form id="news"><input type="email" placeholder="Email address" aria-label="Email" required><button aria-label="Subscribe">→</button></form></div>
+  </div>
+  <div class="ftr__word">AURELIA</div>
+  <div class="ftr__bot"><span>© 2026 Aurelia Fine Jewels. Template site, imagery AI-generated.</span><span>22K · 916 BIS Hallmarked</span></div>
+</footer>
+
+<div class="toast" id="toast"><img id="toastImg" src="assets/img/kada-top.webp" alt=""><span id="toastText">Added to your bag</span></div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/lenis@1.1.13/dist/lenis.min.js"></script>
+<script src="assets/js/app.js"></script>
+</body>
+</html>
