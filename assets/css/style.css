@@ -145,16 +145,27 @@ h1 em.serif,h2 em.serif{background:var(--goldgrad);background-size:200% 100%;-we
 .progress{position:absolute;left:0;right:0;bottom:0;height:2px;background:rgba(247,240,227,.08)}
 .progress b{display:block;height:100%;width:0;background:var(--goldgrad)}
 @media (max-width:860px){
-  .craft__head{top:84px}
-  .ccard{top:auto;bottom:104px;transform:none;padding:22px 22px 20px;left:16px;width:calc(100% - 32px)}
-  .ccard__title{font-size:32px;margin:8px 0}
-  .ccard__text{font-size:14px}
-  .chips{margin-top:12px}
-  .gauge{top:150px;transform:none;right:16px}
-  .gauge b{font-size:50px}
-  .rail{bottom:28px;gap:2px;max-width:calc(100% - 24px)}
-  .rail button{padding:8px 10px;font-size:9px;letter-spacing:.08em}
+  /* phones: split layout — film on top, text panel below. The card never sits on the jewel. */
+  .craft .sticky{--panel:250px}
+  .craft canvas[data-seq],.craft .dust,.shade--craft{top:0;bottom:auto;height:calc(100% - var(--panel))}
+  .shade--craft{background:linear-gradient(180deg,rgba(11,4,5,.8) 0%,rgba(11,4,5,0) 20%,rgba(11,4,5,0) 80%,#0b0405 100%)}
+  .craft .sticky::after{content:"";position:absolute;left:0;right:0;bottom:var(--panel);height:1px;background:linear-gradient(90deg,transparent,rgba(233,207,138,.35),transparent)}
+  .craft__head{top:80px;left:16px;right:16px;align-items:flex-start}
+  .craft__head .eyebrow{font-size:9px;letter-spacing:.24em;max-width:52%;line-height:1.5}
+  .roll{display:none}
+  .gauge{top:76px;right:16px;transform:none}
+  .gauge__l{font-size:8px;letter-spacing:.2em}
+  .gauge b{font-size:32px}
+  .gauge__u{font-size:16px}
+  .ccard{top:calc(100% - var(--panel) + 14px);bottom:auto;left:16px;right:16px;width:auto;transform:none;padding:14px 16px;border-radius:16px;background:rgba(36,12,16,.6);box-shadow:none}
+  .ccard__num{font-size:9px;letter-spacing:.24em}
+  .ccard__title{font-size:25px;margin:6px 0}
+  .ccard__text{font-size:13px;line-height:1.5;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+  .chips{display:none}
+  .rail{bottom:18px;gap:2px;max-width:calc(100% - 24px)}
+  .rail button{padding:7px 9px;font-size:8.5px;letter-spacing:.06em}
 }
+@media (max-width:860px) and (max-height:700px){.craft .sticky{--panel:214px}.craft__head .eyebrow{display:none}.gauge{top:70px}.gauge b{font-size:26px}.ccard{top:calc(100% - var(--panel) + 10px)}.ccard__text{-webkit-line-clamp:2}.ccard__title{font-size:22px}}
 
 /* ---------- kada ---------- */
 .kada{position:relative;height:260vh;background:radial-gradient(70% 60% at 70% 50%,#FFF8EA 0%,var(--ivory) 45%,var(--ivory-2) 100%);color:var(--ink)}

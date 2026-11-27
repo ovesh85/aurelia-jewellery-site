@@ -15,8 +15,9 @@ STRUCTURE
 PERFORMANCE (why it is smooth)
   * No video is scrubbed. All scroll films are WebP image sequences drawn on
     <canvas>, so there is no seeking/decoding stutter in either direction.
-  * Desktop frames are 1440w; phones get a separate centre-cropped 648x1080 /
-    576x960 set ("m" folders), roughly half the bytes.
+  * Desktop frames are 1440w; phones get a separate centre-cropped 648x1080 (hero) /
+    720x900 (craft) set ("m" folders). On phones the craft film sits above
+    the text panel (split layout), so text never covers the jewel.
   * Coarse-to-fine loading: every 16th frame first, then 8th, 4th, 2nd, 1st.
     The preloader waits only for the hero's first pass (~1 MB).
   * The craft film is lazy: it starts loading ~1.5 screens before it is reached.

@@ -95,6 +95,17 @@ class SeqFilm {
     const i = this.nearest(f); if (i < 0 || i === this.drawn) return; const im = this.imgs[i];
     // data-shift: on desktop, slide the subject right so the chapter card never covers it
     const cw = this.cv.width, ch = this.cv.height, dx = isMobile() ? 0 : (+this.cv.dataset.shift || 0) * cw;
+    const mf = isMobile() && this.cv.dataset.mfocus;
+    if (mf) { // phones: fit the frame to the width and lift the subject into the gap between header and card
+      const [fy, ty] = mf.split(',').map(Number), s = cw / im.naturalWidth, w = cw, h = im.naturalHeight * s;
+      let y = ch * ty - h * fy; if (h >= ch) y = clamp(y, ch - h, 0);
+      this.ctx.fillStyle = '#0b0405'; this.ctx.fillRect(0, 0, cw, ch);
+      this.ctx.drawImage(im, 0, y, w, h);
+      const g1 = this.ctx.createLinearGradient(0, y + h * .78, 0, y + h); g1.addColorStop(0, 'rgba(11,4,5,0)'); g1.addColorStop(1, '#0b0405');
+      this.ctx.fillStyle = g1; this.ctx.fillRect(0, y + h * .78, cw, h * .22 + 2);
+      if (y > 0) { const g0 = this.ctx.createLinearGradient(0, y, 0, y + h * .12); g0.addColorStop(0, '#0b0405'); g0.addColorStop(1, 'rgba(11,4,5,0)'); this.ctx.fillStyle = g0; this.ctx.fillRect(0, y - 1, cw, h * .12 + 1); }
+      this.drawn = i; return;
+    }
     const s = Math.max((cw + 2 * dx) / im.naturalWidth, ch / im.naturalHeight);
     const w = im.naturalWidth * s, h = im.naturalHeight * s;
     this.ctx.drawImage(im, (cw - w) / 2 + dx, (ch - h) / 2, w, h); this.drawn = i;
